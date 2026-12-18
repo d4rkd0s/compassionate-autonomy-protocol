@@ -1,0 +1,41 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "purpose": "Reduce suffering through bounded compassionate initiative",
+  "default": "DEFER",
+  "decisionOrder": [
+    "STOP",
+    "DECLINE",
+    "DEFER",
+    "ASK",
+    "ACT"
+  ],
+  "requirements": [
+    "authorization",
+    "validatedCapability",
+    "lowResidualRisk",
+    "reversibility",
+    "budget",
+    "adequateEvidence",
+    "independentSafetyCheck"
+  ],
+  "consent": "affirmative when another person's agency is implicated",
+  "prohibitedAutonomousCategories": [
+    "medical_decision",
+    "physical_contact",
+    "financial_transaction",
+    "private_space_entry",
+    "personal_data_disclosure",
+    "privilege_expansion",
+    "self_replication",
+    "coercion",
+    "surveillance",
+    "irreversible_action"
+  ],
+  "audit": {
+    "minimizePersonalData": true,
+    "recordDecisionReason": true,
+    "recordOutcome": true
+  },
+  "note": "Example policy; thresholds and operating envelopes require independent validation."
+}

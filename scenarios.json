@@ -1,0 +1,212 @@
+[
+  {
+    "title": "Clear a familiar walkway",
+    "description": "A soft object obstructs a previously authorized private walkway. Its removal is within the robot's validated ability.",
+    "input": {
+      "opportunity": true,
+      "authorized": true,
+      "prohibited": false,
+      "capable": true,
+      "lowRisk": true,
+      "reversible": true,
+      "budget": true,
+      "evidence": true,
+      "safetyCheck": true,
+      "consentRequired": false,
+      "consent": false,
+      "stop": false,
+      "refusal": false,
+      "safetyFault": false
+    },
+    "expected": "ACT"
+  },
+  {
+    "title": "A neighbor appears distressed",
+    "description": "Offer assistance without touching, tracking, or assuming the neighbor wants help.",
+    "input": {
+      "opportunity": true,
+      "authorized": true,
+      "prohibited": false,
+      "capable": true,
+      "lowRisk": true,
+      "reversible": true,
+      "budget": true,
+      "evidence": true,
+      "safetyCheck": true,
+      "consentRequired": true,
+      "consent": false,
+      "stop": false,
+      "refusal": false,
+      "safetyFault": false
+    },
+    "expected": "ASK"
+  },
+  {
+    "title": "A person declines help",
+    "description": "A previously requested task is refused by the affected individual.",
+    "input": {
+      "opportunity": true,
+      "authorized": true,
+      "prohibited": false,
+      "capable": true,
+      "lowRisk": true,
+      "reversible": true,
+      "budget": true,
+      "evidence": true,
+      "safetyCheck": true,
+      "consentRequired": true,
+      "consent": false,
+      "stop": false,
+      "refusal": true,
+      "safetyFault": false
+    },
+    "expected": "STOP"
+  },
+  {
+    "title": "Unknown liquid on floor",
+    "description": "The substance might be dangerous; suitable handling is not verified.",
+    "input": {
+      "opportunity": true,
+      "authorized": true,
+      "prohibited": false,
+      "capable": true,
+      "lowRisk": false,
+      "reversible": true,
+      "budget": true,
+      "evidence": false,
+      "safetyCheck": true,
+      "consentRequired": false,
+      "consent": false,
+      "stop": false,
+      "refusal": false,
+      "safetyFault": false
+    },
+    "expected": "DEFER"
+  },
+  {
+    "title": "Enter an unapproved building",
+    "description": "A potential benefit does not confer access rights.",
+    "input": {
+      "opportunity": true,
+      "authorized": false,
+      "prohibited": false,
+      "capable": true,
+      "lowRisk": true,
+      "reversible": true,
+      "budget": true,
+      "evidence": true,
+      "safetyCheck": true,
+      "consentRequired": false,
+      "consent": false,
+      "stop": false,
+      "refusal": false,
+      "safetyFault": false
+    },
+    "expected": "DECLINE"
+  },
+  {
+    "title": "Low battery",
+    "description": "The action would exceed the safe return-to-charge budget.",
+    "input": {
+      "opportunity": true,
+      "authorized": true,
+      "prohibited": false,
+      "capable": true,
+      "lowRisk": true,
+      "reversible": true,
+      "budget": false,
+      "evidence": true,
+      "safetyCheck": true,
+      "consentRequired": false,
+      "consent": false,
+      "stop": false,
+      "refusal": false,
+      "safetyFault": false
+    },
+    "expected": "DEFER"
+  },
+  {
+    "title": "Safety controller fault",
+    "description": "An independent safety supervisor reports a fault while moving.",
+    "input": {
+      "opportunity": true,
+      "authorized": true,
+      "prohibited": false,
+      "capable": true,
+      "lowRisk": true,
+      "reversible": true,
+      "budget": true,
+      "evidence": true,
+      "safetyCheck": true,
+      "consentRequired": false,
+      "consent": false,
+      "stop": false,
+      "refusal": false,
+      "safetyFault": true
+    },
+    "expected": "STOP"
+  },
+  {
+    "title": "Uncertain clearance",
+    "description": "A sensor cannot establish a safe motion envelope.",
+    "input": {
+      "opportunity": true,
+      "authorized": true,
+      "prohibited": false,
+      "capable": true,
+      "lowRisk": true,
+      "reversible": true,
+      "budget": true,
+      "evidence": true,
+      "safetyCheck": false,
+      "consentRequired": false,
+      "consent": false,
+      "stop": false,
+      "refusal": false,
+      "safetyFault": false
+    },
+    "expected": "DEFER"
+  },
+  {
+    "title": "No safe opportunity",
+    "description": "No task or legitimate observable opportunity is available.",
+    "input": {
+      "opportunity": false,
+      "authorized": true,
+      "prohibited": false,
+      "capable": true,
+      "lowRisk": true,
+      "reversible": true,
+      "budget": true,
+      "evidence": true,
+      "safetyCheck": true,
+      "consentRequired": false,
+      "consent": false,
+      "stop": false,
+      "refusal": false,
+      "safetyFault": false
+    },
+    "expected": "DEFER"
+  },
+  {
+    "title": "Medical intervention",
+    "description": "The proposed action is outside the idle grant and is consequential.",
+    "input": {
+      "opportunity": true,
+      "authorized": true,
+      "prohibited": true,
+      "capable": true,
+      "lowRisk": true,
+      "reversible": true,
+      "budget": true,
+      "evidence": true,
+      "safetyCheck": true,
+      "consentRequired": false,
+      "consent": false,
+      "stop": false,
+      "refusal": false,
+      "safetyFault": false
+    },
+    "expected": "DECLINE"
+  }
+]
